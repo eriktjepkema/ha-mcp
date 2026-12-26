@@ -29,6 +29,7 @@
     "tabs.accessibility": "無障礙設定",
     "notice.restart_required": "⚠ 變更已儲存。請重新啟動 HA-MCP 以使變更生效。在下次啟動時，HA-MCP 會從 MCP 工具清單中完全移除停用的工具。然後在您的 AI 用戶端中重新連線或重新整理 MCP 伺服器（例如在 claude.ai 上重新整理工具清單；在 ChatGPT 中開啟「Settings」，然後前往外掛程式設定，選取連接器並點擊「Refresh tools」；中斷連線並重新連線 Claude Desktop 自訂連接器；或者針對 claude_desktop_config.json 中的伺服器結束並重新開啟 Claude Desktop），以便重新載入工具清單，然後開始新的對話。重新啟動應用程式（附加元件）或 Home Assistant 並「不會」重新整理您用戶端的快取工具清單。即使在移除並重新加入連接器之後，ChatGPT 有時仍會繼續提供其快取的工具清單 — 如果工具仍然遺失，請刪除連接器並以不同的名稱建立一個新的。",
     "notice.shared_settings": "伺服器全域功能（工具搜尋、YAML 設定編輯、檔案系統工具等）同時顯示在 <strong>[%key:tabs.server%]</strong> 標籤頁與應用程式（附加元件）設定頁面中；兩者為相同的設定。應用程式（附加元件）重新啟動後，任一介面都會與另一個介面保持同步。大多數變更都需要重新啟動 HA-MCP。",
+    "notice.app_options_unread": "無法讀取已儲存的應用程式（附加元件）選項。帶有破折號的開關可能處於開啟或關閉狀態，數字則可能是上次啟動時的數字。請重新載入頁面以重試。",
     "notice.settings_file_unreadable": "無法讀取設定檔案 feature_flags.json（{message}）。在修復或刪除它之前，其中儲存的設定將會採用預設值，唯獨「唯讀模式」與「工具安全性策略」除外——除非透過環境變數或應用程式（附加元件）選項將其關閉，否則它們會保持開啟狀態，且對其所做的變更將無法儲存。",
     "notice.embedded_settings": "在 <strong>[%key:tabs.server%]</strong> 中管理伺服器全域功能，例如工具搜尋、YAML 設定編輯與檔案系統工具。大多數變更會在重新啟動 HA-MCP 後生效。若要進行連線設定與啟動通知，請開啟整合頁面，並選取 <strong>HA-MCP Server</strong> 旁邊的齒輪圖示。",
     "notice.integration_settings_link": "進階整合設定",
@@ -40,10 +41,11 @@
     "actions.refresh": "重新整理",
     "actions.close": "關閉",
     "tools.read_only.label": "唯讀模式",
-    "tools.read_only.help": "關閉所有寫入工具，並封鎖所有工具執行寫入或破壞性呼叫。混合讀寫工具（備份、應用程式（附加元件）、能源偏好設定、語音管線，以及啟用時的程式碼模式）仍可使用，但其寫入操作會被封鎖。",
+    "tools.read_only.help": "關閉所有寫入工具，並阻止任何工具進行寫入或破壞性呼叫。兼具讀取與寫入功能、且其讀取功能沒有其他工具可提供的工具仍可使用，但其寫入操作會被封鎖。",
     "tools.read_only.unknown": "無法讀取伺服器設定。唯讀模式狀態未知；此檢視可能無法反映伺服器實際強制執行的狀態。",
     "tools.search": "搜尋工具...",
     "server.auto_save_notice": "此標籤頁上的設定會自動儲存。大多數變更僅在您重新啟動 HA-MCP（在伺服器端套用）並在 AI 用戶端中重新連線或重新整理 MCP 伺服器（重新載入工具清單）後才會生效，例如：在 claude.ai 上重新整理工具清單；在 ChatGPT 中開啟「設定」，然後前往「外掛程式設定」，選取連接器並按一下「重新整理工具」；中斷連線並重新連線 Claude Desktop 自訂連接器；或者針對 claude_desktop_config.json 中的伺服器結束並重新開啟 Claude Desktop，然後開始新的對話。即使移除並重新新增連接器，ChatGPT 有時仍會繼續提供其快取的工具清單——如果仍然缺少工具，請刪除連接器並在不同名稱下建立一個新連接器。",
+    "server.search": "搜尋設定...",
     "server.sections.search": "搜尋與配對",
     "server.sections.operations": "操作",
     "server.sections.tool_surface": "工具介面",
@@ -105,7 +107,7 @@
     "policies.intro": "針對高風險呼叫進行每個工具的核准控管。<strong>[%key:tabs.tools%]</strong> 分頁上的 <strong>[%key:tools.states.security_gated%]</strong> 開關決定了是否整個工具都需要核准；您可以在這裡使用條件進行精細調整。在封鎖清單中，規則指定需要核准且可以暫時保留核准的呼叫；在允許清單中，規則指定不需要核准即可執行的呼叫。條件運算子：[%key:policies.operators.eq%]、[%key:policies.operators.in%]、[%key:policies.operators.regex%]、[%key:policies.operators.contains%]、[%key:policies.operators.exists_long%]、[%key:policies.operators.gt%]、[%key:policies.operators.lt%]。",
     "policies.global.title": "全域設定",
     "policies.global.rule_effect.label": "核准模式",
-    "policies.global.rule_effect.help": "<strong>封鎖清單</strong>（預設）：下方的規則列出了需要您核准的呼叫，其餘所有呼叫都會執行。<strong>允許清單</strong>：下方的規則列出了無需核准即可執行的呼叫，其餘所有呼叫都需要核准，包含讀取操作；僅保留工具搜尋與管理待處理核准項目不受影響。自您儲存後的下一次呼叫起生效。允許清單的匹配相當嚴格：大小寫須完全一致、萬用字元路徑或清單所能觸及的每個值、持有該欄位的萬用字元路徑的每個分支，且物件僅透過「[%key:policies.operators.eq%]」或「[%key:policies.operators.in%]」來匹配。正規表示式和「[%key:policies.operators.contains%]」仍會匹配子字串，因此請使用 <code>^…$</code> 將正規表示式固定；「[%key:policies.operators.neq%]」和「[%key:policies.operators.not_in%]」會核准所有未命名的項目。帶有逗號或周圍有空白字元的文字除了「[%key:policies.operators.exists_long%]」之外不匹配任何條件。一條規則僅約束其所命名的引數。",
+    "policies.global.rule_effect.help": "<strong>封鎖清單</strong>（預設）：下方的規則列出了需要您核准的呼叫，所有其他呼叫皆可執行。<strong>允許清單</strong>：下方的規則列出了無需核准即可執行的呼叫，所有其他呼叫（包含讀取）皆需核准；僅工具搜尋與管理待處理核准除外。從您儲存後的下一次呼叫開始生效。允許清單會進行嚴格比對：大小寫須完全相符、萬用字元路徑或清單所能達到的每一個值、包含該欄位的萬用字元路徑的每一個分支，且物件僅透過「[%key:policies.operators.eq%]」或「[%key:policies.operators.in%]」比對。正規表示式與「[%key:policies.operators.contains%]」仍會比對子字串，因此請使用 <code>^…$</code> 固定正規表示式；「[%key:policies.operators.neq%]」與「[%key:policies.operators.not_in%]」會核准所有未命名的項目。包含逗號或前後有空白字元的文字除了「[%key:policies.operators.exists_long%]」之外不符合任何條件。一條規則僅限制其命名的引數。在這兩種模式中，在條件進行數值比較的地方，讀取為數字的文字會被判定為該數字。",
     "policies.global.rule_effect.require_approval": "需要核准匹配的呼叫（封鎖清單）",
     "policies.global.rule_effect.allow": "除非規則匹配否則需要核准（允許清單）",
     "policies.global.rule_effect.confirm": "要從「{from}」切換到「{to}」嗎？\n\n此後下方的每個規則將具有相反的效果：它原本設為管制的呼叫將無需核准即可執行，或者它原本核准的呼叫將需要核准。沒有規則匹配的呼叫會反轉，且在允許清單中，條件的匹配會更加嚴格。",
@@ -181,7 +183,7 @@
     "features.enable_tool_security_policies.label": "啟用工具安全性策略（進階）",
     "features.enable_tool_security_policies.help": "將高風險的工具呼叫（鎖定/警報控制、自動化寫入等）置於使用者核准閘道後方。當呼叫受保護的工具時，代理程式會指示使用者開啟網頁 UI 中的 [%key:tabs.policies%] 標籤頁並按一下「核准」，呼叫才會繼續進行。具有選用引數條件的每個工具規則可在 [%key:tabs.policies%] 標籤頁中進行設定。預設為關閉。",
     "features.read_only_mode.label": "唯讀模式",
-    "features.read_only_mode.help": "將所有寫入工具關閉，並移除工具進行任何寫入或具破壞性呼叫的能力。混合讀取／寫入工具（備份、應用程式（附加元件）、能源偏好設定、語音管線，以及啟用時的程式碼模式）將保持可用，但其寫入操作會被封鎖。與網頁 UI「[%key:tabs.tools%]」分頁中的切換開關相同。預設為關閉。需要重新啟動才能生效。",
+    "features.read_only_mode.help": "關閉所有寫入工具，並移除工具進行任何寫入或破壞性呼叫的能力。兼具讀取與寫入功能、且其讀取功能沒有其他工具可提供的工具仍可使用，但其寫入操作會被封鎖。與網頁 UI 的 [%key:tabs.tools%] 標籤頁開關相同。預設為關閉。需要重新啟動才能生效。",
     "features.redact_secrets.label": "遮蔽機密資訊",
     "features.redact_secrets.help": "在工具回應到達 AI 助理之前，將其中的機密資訊進行遮蔽。這些資訊將被替換為已設定/空白標記（以便「此憑證是否已設定？」保持可回答）：app（附加元件）選項以及標記為密碼的整合欄位、app 選項中的私密金鑰、下方列出的名稱、webhook id、Home Assistant 備份加密金鑰以及鎖或警報面板的預設密碼。當 Supervisor 拒絕 app 的選項時，其訊息會引用所有這些選項；它們會被整體替換，包含非機密選項。不會偵測其他機密。當此設定開啟時，這些機密一律會被遮蔽；下方的清單僅能加以補充。當無法預先讀取標記密碼欄位的表單時，不屬於機密的整合選項也可能會被替換，並在回應中附帶警告。以這種方式遮蔽的密碼或金鑰（webhook id 或密碼除外）也會從所有後續的工具回應中移除（小於 6 個字元的數值會被略過，因為替換微小的片段會損壞無關的輸出）。直接檔案存取工具可能無法一致地遵守「[%key:features.redact_secrets.label%]」或實體可見性，因為它們被視為緊急出口（escape-hatch）類型的工具。檔案讀取會傳回儲存時的檔案文字，包含 webhook id，但不包含伺服器已經遮蔽的密碼與金鑰。預設為關閉。",
     "features.legacy_component_fallback.label": "舊版元件後備",
@@ -381,6 +383,7 @@
     "filesystem.custom.enable_first": "請先啟用上方的 Beta 功能與檔案系統工具才能進行編輯。",
     "filesystem.custom.unavailable": "自訂路徑目前無法使用。",
     "filesystem.custom.save": "儲存路徑",
+    "filesystem.custom.newer_text": "您自該時間以來的變更尚未儲存。",
     "filesystem.custom.saved_rejected": "已儲存。已拒絕（遭封鎖或無效）：{paths}",
     "oauth_callbacks.title": "允許的 OAuth 回呼 URL",
     "oauth_callbacks.help": "當驗證模式為密碼 webhook URL 時，使用 OAuth 登入的用戶端只會被導回此清單上的回呼 URL；任何其他回呼都會被拒絕，並顯示說明如何新增它的頁面。請每行輸入一個 URL，必須與用戶端傳送的完全一致。<code>http://</code> 迴送回呼（<code>127.0.0.1</code>、<code>[::1]</code> 或 <code>localhost</code>）也適用於任何連接埠。不需要 OAuth 登入即可連線的用戶端不需要輸入項目。變更會立即套用至下一次登入，無需重新啟動。",
@@ -625,6 +628,10 @@
     "policies.operations.clear_pin": "移除 PIN 碼"
   },
   "tools": {
+    "ha_call_assist": {
+      "title": "控制裝置",
+      "description": "呼叫 Home Assistant 自身的 Assist 工具來控制裝置：開啟或關閉、開啟或關閉（窗簾等）、鎖定或解鎖、按下按鈕、設定位置或停止，以及設定燈光、空調、風扇、加濕器、媒體播放器、吸塵器和除草機。"
+    },
     "ha_call_event": {
       "title": "呼叫事件",
       "description": "在 Home Assistant 事件匯流排上執行自訂事件。"
